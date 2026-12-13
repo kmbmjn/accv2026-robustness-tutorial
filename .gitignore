@@ -1,0 +1,30 @@
+# Local datasets, demo ZIPs and extracted uploads.
+notebook/data/
+accv-demo.zip
+accv-demo/
+
+# The published handouts live in materials/render/.
+/render/
+
+# Papers are linked from the README and are not redistributed here.
+papers/
+
+# Jupyter, Python and macOS leftovers
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+
+# Track only the helpers and assets that the two lessons use.
+notebook/accv_tutorial/*
+!notebook/accv_tutorial/__init__.py
+!notebook/accv_tutorial/noise.py
+!notebook/accv_tutorial/plotting.py
+!notebook/accv_tutorial/scaling.py
+!notebook/accv_tutorial/vision.py
+notebook/assets/*
+!notebook/assets/figures/
+!notebook/assets/m[12]_*
+
+# Office lock files and local Python environments.
+~$*
+.venv/

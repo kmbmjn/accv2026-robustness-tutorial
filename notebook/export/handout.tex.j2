@@ -1,0 +1,86 @@
+((* extends 'index.tex.j2' *))
+
+((* block docclass *))
+\documentclass[a4paper,11pt]{article}
+((* endblock docclass *))
+
+((* block packages *))
+((( super() )))
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{titlesec}
+((* endblock packages *))
+
+((* block commands *))
+((( super() )))
+\geometry{top=19mm,bottom=17mm,left=18mm,right=18mm,
+          headheight=13pt,headsep=4mm,footskip=9mm}
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,
+    ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88,BoldFont=DejaVuSansMono-Bold.ttf,
+    ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf]
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{233540}
+\definecolor{muted}{HTML}{566570}
+\definecolor{paperlink}{HTML}{245A80}
+\definecolor{cellbackground}{HTML}{F5F7F8}
+\definecolor{cellborder}{HTML}{DDE3E6}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\LARGE\bfseries\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}\raggedright}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\makeatletter\@beginparpenalty=10000\makeatother
+\setlength{\parskip}{4pt}
+\fvset{fontsize=\fontsize{9.4}{10.2}\selectfont,baselinestretch=0.98}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Beyond Benchmark Accuracy}
+\fancyhead[R]{\small\color{muted}ACCV 2026}
+\fancyfoot[L]{\small\color{muted}((( nb.metadata.title | escape_latex )))}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedright
+\hypersetup{urlcolor=paperlink,filecolor=paperlink,linkcolor=paperlink,pdftitle={((( nb.metadata.title | escape_latex )))},
+            pdfauthor={Bum Jun Kim}}
+((* endblock commands *))
+
+((* block maketitle *))((* endblock maketitle *))
+
+((* block any_cell scoped *))
+((* if cell.cell_type == 'code' *))
+\def\handoutpicturewidth{((( cell.metadata.get('handout_figure_width', 1.0) )))\linewidth}
+\def\handoutpictureheight{((( cell.metadata.get('handout_figure_height', 0.40) )))\textheight}
+((* endif *))
+((* if cell.metadata.get('handout_page_break') *))\newpage((* endif *))
+((( super() )))
+((* endblock any_cell *))
+
+((* block markdowncell scoped *))
+((* if cell.source.startswith('## Lesson Summary') *))
+\Needspace{8\baselineskip}
+((* elif cell.source.startswith('##') *))
+\Needspace{5\baselineskip}
+((* endif *))
+((( super() | replace('.ipynb}', '.pdf}')
+            | replace('{assets/', '{https://github.com/kmbmjn/accv2026-robustness-tutorial/blob/main/notebook/assets/')
+            | replace('{accv_tutorial/', '{https://github.com/kmbmjn/accv2026-robustness-tutorial/blob/main/notebook/accv_tutorial/') )))
+((* endblock markdowncell *))
+
+((* block stream *))
+    \begin{Verbatim}[commandchars=\\\{\}]
+((( output.text | wrap_text(98) | escape_latex | strip_trailing_newline | ansi2latex )))
+    \end{Verbatim}
+((* endblock stream *))
+
+((* block figure scoped *))
+\par\smallskip\noindent\makebox[\linewidth][c]{%
+  \adjustimage{max size={\handoutpicturewidth}{\handoutpictureheight}}{((( filename )))}%
+}\par\smallskip
+((* endblock figure *))
