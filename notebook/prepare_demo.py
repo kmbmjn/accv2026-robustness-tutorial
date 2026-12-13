@@ -12,6 +12,7 @@ ASSET_NAMES = (
     "m1_vit_tiny_Standard.pt",
     "m1_vit_tiny_PreLayerNorm.pt",
     "m2_timm_model_scores.csv",
+    "figures/accv-2026.png",
     "figures/gaussian-robustness-figure-6.png",
     "figures/gaussian-theorem-3-1.png",
     "figures/imagenette-robustness-gallery.png",

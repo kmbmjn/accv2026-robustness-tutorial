@@ -1,5 +1,7 @@
 # Beyond Benchmark Accuracy
 
+<img align="right" width="28%" alt="ACCV 2026, Osaka, Japan" src="notebook/assets/figures/accv-2026.svg">
+
 A hands-on tutorial on robust vision models  
 Bum Jun Kim, The University of Tokyo  
 ACCV 2026, Osaka, Japan
